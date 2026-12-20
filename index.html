@@ -3,658 +3,768 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXATHON 2026 — AI Web Development Challenge | SRM Madurai</title>
-  <meta name="description" content="NEXATHON 2026 — AI Web Development Challenge. Organized by Department of CSE (AI & ML), Innovation Club and AIML Innovation Club at SRM Madurai College for Engineering and Technology. Don't just build a website. Build a digital ecosystem.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B0E'/%3E%3Ctext x='32' y='40' font-size='26' font-family='monospace' text-anchor='middle' fill='%23C8FF26'%3ENX%3C/text%3E%3C/svg%3E">
+  <title>NEXATHON 2026 | AI Web Development Challenge | SRM Madurai</title>
+  <meta name="description" content="NEXATHON 2026 is an AI Web Development Challenge for Second and Third Year teams of 2 to 3 students, organized by Department of CSE (AI & ML), Innovation Club, and AIML Innovation Club at SRM Madurai College for Engineering and Technology.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314130F'/%3E%3Crect x='0' y='0' width='16' height='16' fill='%23E8451E'/%3E%3Ctext x='32' y='43' font-size='26' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23F2EEE6'%3ENX%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- GSAP, ScrollTrigger, and Lenis (deferred) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <!-- Config & Application -->
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
-  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-<body>
+<body class="tone-dark">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
 
-<!-- ██ LIVENESS TICKER ██████████████████████████████████████████ -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="tickerTrack"></div>
-</div>
+  <!-- Effect 12: Static Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
 
-<!-- ██ NAVIGATION ███████████████████████████████████████████████ -->
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="nav-logo" href="#home" aria-label="NEXATHON 2026 home">
-      <span class="nav-logo-mark" aria-hidden="true">✚</span>
-      <span class="nav-logo-text">NEXATHON<span class="nav-logo-year">26</span></span>
-    </a>
+  <!-- Effect 11: Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-      <ul>
-        <li><a href="#home" data-spy>Home</a></li>
-        <li><a href="#problems" data-spy>Problem Statements</a></li>
-        <li><a href="#build" data-spy>What You Must Build</a></li>
-        <li><a href="#tech" data-spy>Technical Requirements</a></li>
-        <li><a href="#judging" data-spy>Judging</a></li>
-        <li><a href="#bonus" data-spy>Bonus Points</a></li>
-        <li><a href="#eligibility" data-spy>Eligibility</a></li>
+  <!-- Effect 1: Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-top">
+      <span>NEXATHON 2026 / SRM MADURAI</span>
+      <button type="button" class="preloader-skip" id="preloaderSkip">Skip</button>
+    </div>
+    <div class="preloader-bottom">
+      <span class="preloader-label">Loading Event</span>
+      <span class="preloader-count" id="preloaderCount">000</span>
+    </div>
+  </div>
+
+  <!-- Effect 2: Custom Cursor -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <!-- 1. Sticky Top Bar (64px Solid Cobalt) -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#hero" aria-label="NEXATHON 2026 home">
+        <span class="brand-name">NEXATHON</span>
+        <span class="brand-year">2026</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about" data-spy>About</a></li>
+          <li><a href="#problems" data-spy>Tracks</a></li>
+          <li><a href="#build" data-spy>Modules</a></li>
+          <li><a href="#judging" data-spy>Judging</a></li>
+          <li><a href="#faq" data-spy>FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="btn btn-primary btn-sm btn-magnetic" data-register data-cursor-cta="Register">Register</button>
+        </div>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Site navigation">
+    <div class="mobile-drawer-head">
+      <span class="mono">NEXATHON 2026 / MENU</span>
+      <button type="button" class="btn btn-secondary btn-sm" id="menuClose" aria-label="Close navigation menu">Close</button>
+    </div>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer-list">
+        <li><a href="#about" data-spy>About <span class="mono">01</span></a></li>
+        <li><a href="#problems" data-spy>Tracks <span class="mono">02</span></a></li>
+        <li><a href="#build" data-spy>Core Modules <span class="mono">03</span></a></li>
+        <li><a href="#judging" data-spy>Judging <span class="mono">04</span></a></li>
+        <li><a href="#faq" data-spy>FAQ <span class="mono">05</span></a></li>
+        <li><a href="#register" data-spy>Register <span class="mono">06</span></a></li>
       </ul>
-      <a class="btn btn-sm nav-cta" href="#problems">Explore NEXATHON&nbsp;▸</a>
     </nav>
-
-    <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<!-- ██ MOBILE MENU OVERLAY ██████████████████████████████████████ -->
-<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Site navigation">
-  <div class="mobile-menu-grid" aria-hidden="true"></div>
-
-  <div class="mobile-menu-inner">
-    <div class="mobile-menu-head">
-      <span class="mono mobile-menu-tag">[ NEXA://MENU ]</span>
-      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">✕</button>
-    </div>
-
-    <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-      <ul>
-        <li><a href="#home" data-spy><span class="mm-num mono">01</span> Home</a></li>
-        <li><a href="#problems" data-spy><span class="mm-num mono">02</span> Problem Statements</a></li>
-        <li><a href="#build" data-spy><span class="mm-num mono">03</span> What You Must Build</a></li>
-        <li><a href="#tech" data-spy><span class="mm-num mono">04</span> Technical Requirements</a></li>
-        <li><a href="#judging" data-spy><span class="mm-num mono">05</span> Judging</a></li>
-        <li><a href="#bonus" data-spy><span class="mm-num mono">06</span> Bonus Points</a></li>
-        <li><a href="#eligibility" data-spy><span class="mm-num mono">07</span> Eligibility</a></li>
-      </ul>
-    </nav>
-
-    <div class="mobile-menu-cta">
-      <a class="btn btn-acid btn-lg" href="#problems">Explore NEXATHON&nbsp;▸</a>
-      <p class="mono mobile-menu-meta">TEAM SIZE 2–3&nbsp;&nbsp;✦&nbsp;&nbsp;ORIGINAL UI ONLY&nbsp;&nbsp;✦&nbsp;&nbsp;BUILD ▸ DEPLOY</p>
-    </div>
-  </div>
-</div>
-
-<main id="home">
-<!-- ██ HERO █████████████████████████████████████████████████████ -->
-<section class="hero" id="hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="hero-eyebrow mono reveal">SRM MADURAI COLLEGE FOR ENGINEERING AND TECHNOLOGY<br>
-        ▸ DEPT. OF CSE (AI &amp; ML) · INNOVATION CLUB · AIML INNOVATION CLUB</p>
-
-      <h1 class="hero-title reveal" data-delay="1">
-        <span class="stroke">NEXA</span><span class="solid">THON</span>
-        <span class="hero-badge mono">2026</span>
-      </h1>
-
-      <p class="hero-sub mono reveal" data-delay="2">// AI WEB DEVELOPMENT CHALLENGE</p>
-
-      <blockquote class="hero-tagline reveal" data-delay="3">
-        “Don’t just build a website.<br>
-        <span class="hl">Build a digital ecosystem.</span>”
-      </blockquote>
-
-      <p class="hero-desc reveal" data-delay="4">
-        NEXATHON 2026 is a high-energy team competition where Second &amp; Third Year
-        teams of 2–3 members design, build and <em>deploy</em> an original, AI-powered
-        web application — a digital command center for a real-world challenge.
-        Frontend mandatory, creativity non-negotiable.
-      </p>
-
-      <div class="hero-ctas reveal" data-delay="5">
-        <button class="btn btn-lg btn-acid" id="registerBtn" data-register>
-          REGISTER NOW <span class="btn-arrow">▸▸</span>
-        </button>
-        <a class="btn btn-lg btn-ink" href="#problems">
-          EXPLORE PROBLEM STATEMENTS <span class="btn-arrow">▸</span>
-        </a>
-      </div>
-
-      <div class="hero-chips reveal" data-delay="6">
-        <span class="chip mono chip-acid">TEAM SIZE&nbsp;&nbsp;2–3</span>
-        <span class="chip mono chip-pink">WHO&nbsp;&nbsp;2ND &amp; 3RD YEAR</span>
-        <span class="chip mono chip-cyan">WHAT&nbsp;&nbsp;AI + WEB</span>
-        <span class="chip mono chip-violet">DELIVER&nbsp;&nbsp;LIVE DEPLOY</span>
-      </div>
-
-      <div class="hero-flags reveal" data-delay="7">
-        <div class="flag mono"><i></i> REGISTRATIONS OPEN</div>
-        <div class="flag mono"><i></i> 4 PROBLEM STATEMENTS</div>
-        <div class="flag mono"><i></i> BUILD ▸ INNOVATE ▸ DEPLOY ▸ COMPETE</div>
-      </div>
-    </div>
-
-    <div class="hero-panel reveal" data-delay="6">
-      <div class="panel-frame">
-        <div class="panel-bar mono">
-          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          NEXA://COMMAND
-        </div>
-        <div class="panel-screen mono" aria-hidden="true">
-          <p><span class="c-ink">$</span> nexathon --init 2026</p>
-          <p><span class="c-acid">▸</span> loading problem matrix .... <span class="c-acid">OK</span></p>
-          <p><span class="c-acid">▸</span> stage.ai_engine .......... <span class="c-acid">OK</span></p>
-          <p><span class="c-acid">▸</span> stage.deploy_target ....... <span class="c-acid">LIVE</span></p>
-          <p><span class="c-acid">▸</span> stage.ui_originality ...... <span class="c-pink">REQUIRED</span></p>
-          <p><span class="c-ink">$</span> run --teams "2-3 members"</p>
-          <p class="cursor-line"><span class="c-pink">▍</span></p>
-        </div>
-      </div>
-      <div class="hero-sticker sticker-top mono">[ AI CHALLENGE ]</div>
-      <div class="hero-sticker sticker-side mono">BUILD ▸ DEPLOY</div>
+    <div class="mobile-drawer-foot">
+      <button type="button" class="btn btn-primary btn-lg" data-register>Register Now</button>
+      <p class="mono">Teams of 2 to 3 / 2nd &amp; 3rd Year / Live URL Required</p>
     </div>
   </div>
 
-  <div class="hero-bottom wrap">
-    <p class="mono hero-eventline">
-      <span class="lbl">EVENT INFO</span>
-      Team Size 2–3 Members&nbsp;&nbsp;✦&nbsp;&nbsp;Frontend Mandatory&nbsp;&nbsp;✦&nbsp;&nbsp;Backend Optional&nbsp;&nbsp;✦&nbsp;&nbsp;Deploy to a Live URL
-    </p>
-  </div>
-</section>
-<!-- ██ PROBLEM STATEMENTS ██████████████████████████████████████ -->
-<section class="section section-paper" id="problems">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono">[CMD_01] // PROBLEM STATEMENTS</p>
-      <h2 class="sec-title">Pick your mission.</h2>
-      <p class="sec-lede">Four real-world domains. One app to rule them all. Choose a
-        problem, then build an original AI-powered digital command center for it.
-        <span class="mono hl">▸ click “Explore Problem” to open the full brief.</span></p>
-    </div>
+  <main id="mainContent">
+    <!-- Hero-to-About Unified Handoff Stage (Dark #14130F -> Light #F2EEE6) -->
+    <div class="handoff-stage" id="handoffStage">
+      <div class="scene-stage" id="hero3dStage" aria-hidden="true">
+        <canvas class="scene-canvas" id="hero3dCanvas"></canvas>
+        <svg class="scene-fallback" id="hero3dFallback" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Assembled geometric cube cluster">
+          <polygon points="110,20 185,62 110,104 35,62" fill="#F2EEE6" stroke="#14130F" stroke-width="2.5"/>
+          <polygon points="35,62 110,104 110,192 35,150" fill="#A9A398" stroke="#14130F" stroke-width="2.5"/>
+          <polygon points="185,62 110,104 110,192 185,150" fill="#F2EEE6" stroke="#14130F" stroke-width="2.5"/>
+          <polygon points="110,20 147,41 110,62 73,41" fill="#E8451E" stroke="#14130F" stroke-width="2"/>
+          <polygon points="148,83 185,62 185,106 148,127" fill="#E8451E" stroke="#14130F" stroke-width="2"/>
+          <polygon points="73,128 110,149 110,192 73,171" fill="#E8451E" stroke="#14130F" stroke-width="2"/>
+          <line x1="72" y1="41" x2="147" y2="83" stroke="#14130F" stroke-width="1.5"/>
+          <line x1="148" y1="41" x2="73" y2="83" stroke="#14130F" stroke-width="1.5"/>
+          <line x1="35" y1="106" x2="110" y2="148" stroke="#14130F" stroke-width="1.5"/>
+          <line x1="185" y1="106" x2="110" y2="148" stroke="#14130F" stroke-width="1.5"/>
+          <line x1="72" y1="83" x2="72" y2="171" stroke="#14130F" stroke-width="1.5"/>
+          <line x1="148" y1="83" x2="148" y2="171" stroke="#14130F" stroke-width="1.5"/>
+        </svg>
+      </div>
 
-    <div class="ps-grid" id="psGrid">
-      <!-- 01 CYBER -->
-      <article class="ps-card reveal" id="ps-01" style="--acc:#FF3D9A">
-        <div class="ps-head">
-          <span class="ps-num mono">01</span>
-          <span class="ps-tag mono">CYBER SECURITY</span>
-        </div>
-        <h3 class="ps-title">AI-Powered Cybersecurity Threat Dashboard</h3>
-        <p class="ps-quote mono">“Build an AI-Powered Digital Command Center for Cybersecurity Threats”</p>
-        <p class="ps-short">A real-time command center that detects, visualizes and
-          responds to security threats before they take the network down.</p>
+      <!-- 2. Hero (Ink #14130F) -->
+      <section class="hero tone-dark" id="hero" data-tone="dark">
+        <div class="container hero-content">
+          <div class="hero-kicker" data-hero-fade>
+            <span><strong>SRM Madurai College for Engineering and Technology</strong></span>
+            <span>Dept. of CSE (AI &amp; ML) / Innovation Club / AIML Innovation Club</span>
+          </div>
 
-        <div class="ps-more" id="psMore01">
-          <div class="ps-more-inner">
-            <div class="ps-bg">
-              <h4>▸ Background</h4>
-              <p>Security teams drown in a flood of logs, alerts and events. Most alerts
-                are noise; the real threats hide in the signal. An AI-powered threat
-                dashboard turns raw telemetry into a single, situationally aware command
-                center — so analysts can spot, understand and stop attacks in time.</p>
+          <div class="grid-12 hero-grid">
+            <div class="hero-left">
+              <div class="hero-headline-wrap" id="heroHeadlineWrap">
+                <h1 class="hero-title" aria-label="NEXATHON 2026">
+                  <span class="line-mask"><span class="line-inner" data-hero-line data-hero-drift="-6">NEXATHON</span></span>
+                  <span class="line-mask"><span class="line-inner hero-title-year" data-hero-line data-hero-drift="8">2026</span></span>
+                </h1>
+              </div>
+
+              <p class="hero-lead" data-hero-fade>
+                Four real-world problem statements. Teams of two or three. Design, build, and deploy an original AI-powered web application to a live URL.
+              </p>
+
+              <div class="hero-meta-list" data-hero-fade>
+                <div class="fact-row">
+                  <span class="fact-label">Type</span>
+                  <span class="fact-value">AI Web Development Challenge</span>
+                </div>
+                <div class="fact-row">
+                  <span class="fact-label">Date / Time</span>
+                  <span class="fact-value fact-value-accent" id="eventDateDisplay">To Be Announced</span>
+                </div>
+                <div class="fact-row">
+                  <span class="fact-label">Venue</span>
+                  <span class="fact-value">SRM Madurai College for Engineering and Technology</span>
+                </div>
+                <div class="fact-row">
+                  <span class="fact-label">Eligibility</span>
+                  <span class="fact-value">2nd &amp; 3rd Year Students (Teams of 2 to 3)</span>
+                </div>
+              </div>
+
+              <div class="hero-actions" data-hero-fade>
+                <button type="button" class="btn btn-primary btn-lg btn-magnetic" id="registerBtn" data-register data-cursor-cta="Register">Register Now</button>
+              </div>
+
+              <div class="countdown-bar" data-hero-fade aria-live="polite">
+                <span class="countdown-label" id="countdownLabel">Countdown to Event Start</span>
+                <span class="countdown-readout" id="countdownReadout" data-scramble>DATE TBA</span>
+              </div>
             </div>
-            <div class="ps-challenge">
-              <h4>▸ Challenge</h4>
-              <p>Build a web dashboard that aggregates threat signals, surfaces anomalies
-                with AI-driven scoring and supports fast incident response. Prioritize a
-                clean, information-dense UI, live data simulation, and meaningful
-                AI-assisted analysis or chat.</p>
+
+            <div class="hero-right-spacer" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. About, Rules & Originality (Off-White #F2EEE6, Left 7 Columns so 3D Cube Has Clear Right Space) -->
+      <section class="section tone-light" id="about" data-tone="light">
+        <div class="container hero-content" data-about-reveal>
+          <div class="grid-12">
+            <div class="about-main-col">
+              <div class="section-header">
+                <p class="section-index" data-scramble>01 / About Nexathon</p>
+                <h2 class="section-title"><span class="line-mask"><span class="line-inner" data-mask-heading>Build and ship a live AI web app.</span></span></h2>
+              </div>
+
+              <p class="about-words" id="aboutScrubText">
+                NEXATHON 2026 brings Second and Third Year student teams together at SRM Madurai College for Engineering and Technology to design, build, and deploy live AI-powered web command centers. Frontend is mandatory, backend is optional, and copied templates are disqualified.
+              </p>
+
+              <div class="rules-grid" id="tech">
+                <div class="rules-col">
+                  <h3 class="rules-heading">Eligibility</h3>
+                  <ul class="plain-list">
+                    <li><strong>Year:</strong> Second &amp; Third Year students</li>
+                    <li><strong>Team Size:</strong> 2 to 3 members per team</li>
+                    <li><strong>Solo Entries:</strong> Not permitted</li>
+                  </ul>
+                </div>
+
+                <div class="rules-col">
+                  <h3 class="rules-heading">Technical Requirements</h3>
+                  <ul class="plain-list">
+                    <li>Web-based application (frontend mandatory)</li>
+                    <li>Backend or database is optional</li>
+                    <li>Deployed and accessible via a live URL</li>
+                    <li>Responsive across desktop and mobile</li>
+                  </ul>
+                </div>
+
+                <div class="rules-col rules-col-full" id="original">
+                  <h3 class="rules-heading">Allowed Stack &amp; UI Rules</h3>
+                  <p class="muted">Pick any web stack that fits your team:</p>
+                  <ul class="stack-list">
+                    <li>HTML / CSS / JS</li>
+                    <li>React</li>
+                    <li>Next.js</li>
+                    <li>Vue</li>
+                    <li>Any Web Stack</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mandate-banner">
+                <span class="mandate-tag">Non-Negotiable</span>
+                <h3 class="mandate-title">Original UI. Original Idea.</h3>
+                <div class="mandate-copy">
+                  <p>
+                    No copied templates, no direct UI cloning, and no generic SaaS skins. Judges expect an original layout, clear usability, and a visual identity that is unmistakably yours.
+                  </p>
+                  <p>Creativity cannot be copied. Period.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </section>
+    </div>
 
-        <div class="ps-actions">
-          <button class="btn btn-sm btn-ghost ps-toggle" data-target="psMore01" aria-expanded="false">
-            EXPLORE PROBLEM <span class="plus">+</span>
-          </button>
-          <a class="btn btn-sm btn-pink sample-link" data-key="cybersecurity" target="_blank" rel="noopener">
-            VIEW SAMPLE WEBSITE <span class="btn-arrow">↗</span>
-          </a>
+    <!-- 3. Marquee Band (Signal Orange #E8451E Background, Ink #14130F Text) -->
+    <div class="marquee-band" id="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-group">
+          <span class="marquee-item">NEXATHON 2026 / SRM MADURAI COLLEGE FOR ENGINEERING AND TECHNOLOGY / AI WEB CHALLENGE /</span>
+          <span class="marquee-item">NEXATHON 2026 / SRM MADURAI COLLEGE FOR ENGINEERING AND TECHNOLOGY / AI WEB CHALLENGE /</span>
         </div>
-      </article>
-
-      <!-- 02 CAREER -->
-      <article class="ps-card reveal" id="ps-02" style="--acc:#8C6CFF">
-        <div class="ps-head">
-          <span class="ps-num mono">02</span>
-          <span class="ps-tag mono">STUDENT CAREER</span>
+        <div class="marquee-group">
+          <span class="marquee-item">NEXATHON 2026 / SRM MADURAI COLLEGE FOR ENGINEERING AND TECHNOLOGY / AI WEB CHALLENGE /</span>
+          <span class="marquee-item">NEXATHON 2026 / SRM MADURAI COLLEGE FOR ENGINEERING AND TECHNOLOGY / AI WEB CHALLENGE /</span>
         </div>
-        <h3 class="ps-title">Smart Student Success &amp; Career Platform</h3>
-        <p class="ps-quote mono">“Build an AI-Powered Digital Career Companion for Students”</p>
-        <p class="ps-short">A career companion that helps students map skills, find
-          directions and take confident next steps toward real opportunities.</p>
+      </div>
+    </div>
 
-        <div class="ps-more" id="psMore02">
-          <div class="ps-more-inner">
-            <div class="ps-bg">
-              <h4>▸ Background</h4>
-              <p>Students often know what they study, but not where it leads. Career
-                decisions are scattered across advice from peers, random posts and
-                unclear roadmaps. A smart career companion aggregates skills, interests
-                and market signals to give every student a personalized, actionable path.</p>
+    <!-- 5. Tracks / Problem Statements (Ink #14130F + Clip-Path Expanding Masks) -->
+    <section class="section tone-dark" id="problems" data-tone="dark">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index" data-scramble>02 / Tracks &amp; Briefs</p>
+          <h2 class="section-title"><span class="line-mask"><span class="line-inner" data-mask-heading>Pick your mission.</span></span></h2>
+          <p class="section-lede" data-body-fade>
+            Four domains. Choose one problem statement and build an original AI-powered web command center for it. Open any brief below for the background and challenge.
+          </p>
+        </div>
+
+        <div class="problem-list" id="psGrid">
+          <!-- 01 Cyber Security -->
+          <article class="problem-row" id="ps-01">
+            <div class="grid-12 problem-summary">
+              <div class="problem-visual-col">
+                <div class="problem-num" aria-hidden="true">01</div>
+                <div class="track-mask-frame" data-track-mask>
+                  <svg class="track-mask-svg" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cybersecurity schematic">
+                    <rect x="8" y="8" width="104" height="74" stroke="#A9A398" stroke-width="1.5"/>
+                    <polygon points="60,18 96,45 60,72 24,45" stroke="#F2EEE6" stroke-width="2" fill="none"/>
+                    <rect x="52" y="37" width="16" height="16" fill="#E8451E"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="problem-main">
+                <span class="problem-domain">Cyber Security</span>
+                <h3 class="problem-title">AI-Powered Cybersecurity Threat Dashboard</h3>
+                <p class="problem-quote">"Build an AI-Powered Digital Command Center for Cybersecurity Threats"</p>
+                <p class="problem-desc">
+                  A real-time command center that detects, visualizes, and responds to security threats before they take the network down.
+                </p>
+              </div>
+              <div class="problem-actions">
+                <button type="button" class="btn btn-secondary btn-sm ps-toggle" data-target="psMore01" aria-expanded="false">
+                  Explore Problem <span class="plus">+</span>
+                </button>
+                <a class="btn btn-secondary btn-sm sample-link" data-key="cybersecurity" target="_blank" rel="noopener">
+                  Sample Website
+                </a>
+              </div>
             </div>
-            <div class="ps-challenge">
-              <h4>▸ Challenge</h4>
-              <p>Build a platform that assesses a student's skills and interests and
-                recommends learning paths, roles or internships. Add an AI assistant or
-                recommendations engine, track progress over time, and keep the whole
-                experience motivating and easy to use.</p>
+            <div class="problem-details" id="psMore01">
+              <div class="problem-details-inner">
+                <div class="grid-12 problem-brief-grid">
+                  <div class="problem-brief-col">
+                    <h4>Background</h4>
+                    <p>
+                      Security teams drown in a flood of logs, alerts, and events. Most alerts are noise; the real threats hide in the signal. An AI-powered threat dashboard turns raw telemetry into a single, situationally aware command center, so analysts can spot, understand, and stop attacks in time.
+                    </p>
+                  </div>
+                  <div class="problem-brief-col">
+                    <h4>Challenge</h4>
+                    <p>
+                      Build a web dashboard that aggregates threat signals, surfaces anomalies with AI-driven scoring, and supports fast incident response. Prioritize a clean, information-dense UI, live data simulation, and meaningful AI-assisted analysis or chat.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
+            <div class="row-rule" aria-hidden="true"></div>
+          </article>
+
+          <!-- 02 Student Career -->
+          <article class="problem-row" id="ps-02">
+            <div class="grid-12 problem-summary">
+              <div class="problem-visual-col">
+                <div class="problem-num" aria-hidden="true">02</div>
+                <div class="track-mask-frame" data-track-mask>
+                  <svg class="track-mask-svg" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Career path schematic">
+                    <line x1="16" y1="72" x2="104" y2="72" stroke="#A9A398" stroke-width="1.5"/>
+                    <polyline points="18,64 46,46 68,52 98,22" stroke="#F2EEE6" stroke-width="2.5" fill="none"/>
+                    <rect x="90" y="14" width="16" height="16" fill="#E8451E"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="problem-main">
+                <span class="problem-domain">Student Career</span>
+                <h3 class="problem-title">Smart Student Success &amp; Career Platform</h3>
+                <p class="problem-quote">"Build an AI-Powered Digital Career Companion for Students"</p>
+                <p class="problem-desc">
+                  A career companion that helps students map skills, find directions, and take confident next steps toward real opportunities.
+                </p>
+              </div>
+              <div class="problem-actions">
+                <button type="button" class="btn btn-secondary btn-sm ps-toggle" data-target="psMore02" aria-expanded="false">
+                  Explore Problem <span class="plus">+</span>
+                </button>
+                <a class="btn btn-secondary btn-sm sample-link" data-key="career" target="_blank" rel="noopener">
+                  Sample Website
+                </a>
+              </div>
+            </div>
+            <div class="problem-details" id="psMore02">
+              <div class="problem-details-inner">
+                <div class="grid-12 problem-brief-grid">
+                  <div class="problem-brief-col">
+                    <h4>Background</h4>
+                    <p>
+                      Students often know what they study, but not where it leads. Career decisions are scattered across advice from peers, random posts, and unclear roadmaps. A smart career companion aggregates skills, interests, and market signals to give every student a personalized, actionable path.
+                    </p>
+                  </div>
+                  <div class="problem-brief-col">
+                    <h4>Challenge</h4>
+                    <p>
+                      Build a platform that assesses a student's skills and interests and recommends learning paths, roles, or internships. Add an AI assistant or recommendations engine, track progress over time, and keep the whole experience motivating and easy to use.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row-rule" aria-hidden="true"></div>
+          </article>
+
+          <!-- 03 Disaster Relief -->
+          <article class="problem-row" id="ps-03">
+            <div class="grid-12 problem-summary">
+              <div class="problem-visual-col">
+                <div class="problem-num" aria-hidden="true">03</div>
+                <div class="track-mask-frame" data-track-mask>
+                  <svg class="track-mask-svg" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Disaster coordination schematic">
+                    <circle cx="60" cy="45" r="28" stroke="#A9A398" stroke-width="1.5"/>
+                    <circle cx="60" cy="45" r="15" stroke="#F2EEE6" stroke-width="2"/>
+                    <rect x="54" y="39" width="12" height="12" fill="#E8451E"/>
+                    <line x1="60" y1="8" x2="60" y2="82" stroke="#A9A398" stroke-width="1"/>
+                    <line x1="20" y1="45" x2="100" y2="45" stroke="#A9A398" stroke-width="1"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="problem-main">
+                <span class="problem-domain">Disaster Relief</span>
+                <h3 class="problem-title">Smart Disaster Response &amp; Relief Platform</h3>
+                <p class="problem-quote">"Build a Digital Command Center for Disaster Response and Relief"</p>
+                <p class="problem-desc">
+                  A coordination hub where responders, resources, and relief meet fast, when every minute matters.
+                </p>
+              </div>
+              <div class="problem-actions">
+                <button type="button" class="btn btn-secondary btn-sm ps-toggle" data-target="psMore03" aria-expanded="false">
+                  Explore Problem <span class="plus">+</span>
+                </button>
+                <a class="btn btn-secondary btn-sm sample-link" data-key="disaster" target="_blank" rel="noopener">
+                  Sample Website
+                </a>
+              </div>
+            </div>
+            <div class="problem-details" id="psMore03">
+              <div class="problem-details-inner">
+                <div class="grid-12 problem-brief-grid">
+                  <div class="problem-brief-col">
+                    <h4>Background</h4>
+                    <p>
+                      During a disaster, information is fragmented and delayed: affected people need help, volunteers are uncoordinated, and relief materials sit in the wrong place. A digital command center connects reports, resources, and responders into one real-time picture so help moves quickly and fairly.
+                    </p>
+                  </div>
+                  <div class="problem-brief-col">
+                    <h4>Challenge</h4>
+                    <p>
+                      Build a platform for incident reporting, resource tracking, and responder coordination. Use AI for triage or prioritization of help requests, visualize live status clearly, and design for stressful, low-connectivity, mobile-heavy conditions.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row-rule" aria-hidden="true"></div>
+          </article>
+
+          <!-- 04 Healthcare -->
+          <article class="problem-row" id="ps-04">
+            <div class="grid-12 problem-summary">
+              <div class="problem-visual-col">
+                <div class="problem-num" aria-hidden="true">04</div>
+                <div class="track-mask-frame" data-track-mask>
+                  <svg class="track-mask-svg" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Healthcare operations schematic">
+                    <rect x="20" y="16" width="80" height="58" stroke="#A9A398" stroke-width="1.5"/>
+                    <rect x="52" y="25" width="16" height="40" fill="#F2EEE6"/>
+                    <rect x="40" y="37" width="40" height="16" fill="#F2EEE6"/>
+                    <rect x="54" y="39" width="12" height="12" fill="#E8451E"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="problem-main">
+                <span class="problem-domain">Healthcare</span>
+                <h3 class="problem-title">AI-Powered Smart Healthcare &amp; Hospital Management</h3>
+                <p class="problem-quote">"Build an Intelligent Digital Command Center for Modern Healthcare"</p>
+                <p class="problem-desc">
+                  An intelligent hospital command center that keeps beds, staff, records, and patients in sync.
+                </p>
+              </div>
+              <div class="problem-actions">
+                <button type="button" class="btn btn-secondary btn-sm ps-toggle" data-target="psMore04" aria-expanded="false">
+                  Explore Problem <span class="plus">+</span>
+                </button>
+                <a class="btn btn-secondary btn-sm sample-link" data-key="healthcare" target="_blank" rel="noopener">
+                  Sample Website
+                </a>
+              </div>
+            </div>
+            <div class="problem-details" id="psMore04">
+              <div class="problem-details-inner">
+                <div class="grid-12 problem-brief-grid">
+                  <div class="problem-brief-col">
+                    <h4>Background</h4>
+                    <p>
+                      Hospitals run on complex, high-stakes workflows: appointments, records, beds, staff, and pharmacy. Fragmented systems create queues, delays, and paperwork. An intelligent command center unifies these streams so care teams can focus on patients instead of hunting for information.
+                    </p>
+                  </div>
+                  <div class="problem-brief-col">
+                    <h4>Challenge</h4>
+                    <p>
+                      Build a hospital and healthcare management platform that streamlines scheduling, records, and resource allocation. Add AI features such as smart triage, dashboards, or a patient assistant, and keep the UI clean, accessible, and responsive for every role in the hospital.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row-rule" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Core Modules (Off-White #F2EEE6, Horizontal Pinned on Desktop, Vertical List on Mobile) -->
+    <section class="section tone-light build-section" id="build" data-tone="light">
+      <div class="container">
+        <div class="grid-12 build-header-row">
+          <div class="build-header-copy">
+            <p class="section-index" data-scramble>03 / What You Must Build</p>
+            <h2 class="section-title"><span class="line-mask"><span class="line-inner" data-mask-heading>One app. Four core modules.</span></span></h2>
+            <p class="section-lede" data-body-fade>
+              Build a functional, deployed web application rather than a static mockup. Meaningful functionality always beats a pretty screen with dead buttons.
+            </p>
+          </div>
+          <div class="build-note">
+            <span class="build-note-tag">Deployment Note</span>
+            <p>Your application must be deployed and reachable through a live URL for judging.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="build-pin-viewport" id="buildViewport">
+        <div class="build-track" id="modGrid" aria-live="polite">
+          <div class="skeleton-panel" aria-hidden="true">
+            <div class="skeleton-line w-25"></div>
+            <div class="skeleton-line w-60"></div>
+            <div class="skeleton-line w-90"></div>
+            <div class="skeleton-line w-90"></div>
+          </div>
+          <div class="skeleton-panel" aria-hidden="true">
+            <div class="skeleton-line w-25"></div>
+            <div class="skeleton-line w-60"></div>
+            <div class="skeleton-line w-90"></div>
+            <div class="skeleton-line w-90"></div>
+          </div>
+          <div class="skeleton-panel" aria-hidden="true">
+            <div class="skeleton-line w-25"></div>
+            <div class="skeleton-line w-60"></div>
+            <div class="skeleton-line w-90"></div>
+            <div class="skeleton-line w-90"></div>
+          </div>
+          <div class="skeleton-panel" aria-hidden="true">
+            <div class="skeleton-line w-25"></div>
+            <div class="skeleton-line w-60"></div>
+            <div class="skeleton-line w-90"></div>
+            <div class="skeleton-line w-90"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Judging & Bonus Criteria (Ink #14130F + Giant Numeral Count-Up) -->
+    <section class="section tone-dark" id="judging" data-tone="dark">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index" data-scramble>04 / Judging &amp; Bonus</p>
+          <h2 class="section-title"><span class="line-mask"><span class="line-inner" data-mask-heading>How you will be scored.</span></span></h2>
+          <p class="section-lede" data-body-fade>
+            100 marks in total across five official criteria, plus five bonus areas for teams that push beyond the minimum brief.
+          </p>
+        </div>
+
+        <div class="judging-table" id="judgGrid">
+          <div class="judging-row judging-row-total">
+            <span class="judging-num">TOTAL</span>
+            <span class="judging-name">Overall Score</span>
+            <span class="judging-detail">Across 5 criteria</span>
+            <span class="judging-weight" data-count="100">100%</span>
+          </div>
+          <div class="judging-row">
+            <span class="judging-num">01</span>
+            <span class="judging-name">UI/UX Design</span>
+            <span class="judging-detail">Design and creativity</span>
+            <span class="judging-weight" data-count="25">25%</span>
+          </div>
+          <div class="judging-row">
+            <span class="judging-num">02</span>
+            <span class="judging-name">Functionality</span>
+            <span class="judging-detail">Features and working demo</span>
+            <span class="judging-weight" data-count="25">25%</span>
+          </div>
+          <div class="judging-row">
+            <span class="judging-num">03</span>
+            <span class="judging-name">Deployment</span>
+            <span class="judging-detail">Live access and stability</span>
+            <span class="judging-weight" data-count="20">20%</span>
+          </div>
+          <div class="judging-row">
+            <span class="judging-num">04</span>
+            <span class="judging-name">Code Quality</span>
+            <span class="judging-detail">Structure and readability</span>
+            <span class="judging-weight" data-count="15">15%</span>
+          </div>
+          <div class="judging-row">
+            <span class="judging-num">05</span>
+            <span class="judging-name">Presentation</span>
+            <span class="judging-detail">Demo and walkthrough</span>
+            <span class="judging-weight" data-count="15">15%</span>
           </div>
         </div>
 
-        <div class="ps-actions">
-          <button class="btn btn-sm btn-ghost ps-toggle" data-target="psMore02" aria-expanded="false">
-            EXPLORE PROBLEM <span class="plus">+</span>
-          </button>
-          <a class="btn btn-sm btn-violet sample-link" data-key="career" target="_blank" rel="noopener">
-            VIEW SAMPLE WEBSITE <span class="btn-arrow">↗</span>
-          </a>
-        </div>
-      </article>
-      <!-- 03 DISASTER -->
-      <article class="ps-card reveal" id="ps-03" style="--acc:#38E7FF">
-        <div class="ps-head">
-          <span class="ps-num mono">03</span>
-          <span class="ps-tag mono">DISASTER RELIEF</span>
-        </div>
-        <h3 class="ps-title">Smart Disaster Response &amp; Relief Platform</h3>
-        <p class="ps-quote mono">“Build a Digital Command Center for Disaster Response and Relief”</p>
-        <p class="ps-short">A coordination hub where responders, resources and relief
-          meet fast — when every minute literally saves lives.</p>
-
-        <div class="ps-more" id="psMore03">
-          <div class="ps-more-inner">
-            <div class="ps-bg">
-              <h4>▸ Background</h4>
-              <p>During a disaster, information is fragmented and delayed: affected people
-                need help, volunteers are uncoordinated, and relief materials sit in the
-                wrong place. A digital command center connects reports, resources and
-                responders into one real-time picture so help moves quickly and fairly.</p>
+        <div class="bonus-block" id="bonus">
+          <h3 class="bonus-heading">Bonus Points (Go Beyond the Brief)</h3>
+          <div class="bonus-table" id="bonusGrid">
+            <div class="bonus-row">
+              <span class="bonus-code">+01</span>
+              <h4 class="bonus-title">AI Integration</h4>
+              <p class="bonus-desc">Ship real or mock AI features that feel alive: a chatbot, content generator, threat analyzer, or intelligent recommendations.</p>
+              <span class="bonus-scope">Chatbot / Analyzer</span>
             </div>
-            <div class="ps-challenge">
-              <h4>▸ Challenge</h4>
-              <p>Build a platform for incident reporting, resource tracking and
-                responder coordination. Use AI for triage or prioritization of help
-                requests, visualize live status clearly, and design for stressful,
-                low-connectivity, mobile-heavy conditions.</p>
+            <div class="bonus-row">
+              <span class="bonus-code">+02</span>
+              <h4 class="bonus-title">Animated / 3D UI</h4>
+              <p class="bonus-desc">Purposeful animations and interactive visual elements, including 3D touches where they improve clarity without slowing the app down.</p>
+              <span class="bonus-scope">Motion / 3D</span>
+            </div>
+            <div class="bonus-row">
+              <span class="bonus-code">+03</span>
+              <h4 class="bonus-title">Unique Visual Identity</h4>
+              <p class="bonus-desc">A distinctive look of its own (such as a dark cyber aesthetic for security tools). Your site should be recognizable before anyone reads a word.</p>
+              <span class="bonus-scope">Art Direction</span>
+            </div>
+            <div class="bonus-row">
+              <span class="bonus-code">+04</span>
+              <h4 class="bonus-title">Authentication</h4>
+              <p class="bonus-desc">Working login, signup, and a real authentication flow with users, sessions, and protected views that actually function.</p>
+              <span class="bonus-scope">Sessions / Roles</span>
+            </div>
+            <div class="bonus-row">
+              <span class="bonus-code">+05</span>
+              <h4 class="bonus-title">Creativity</h4>
+              <p class="bonus-desc">Invent your own useful features. If an addition improves usability and solves a real user problem, it belongs in your build.</p>
+              <span class="bonus-scope">Original Features</span>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="ps-actions">
-          <button class="btn btn-sm btn-ghost ps-toggle" data-target="psMore03" aria-expanded="false">
-            EXPLORE PROBLEM <span class="plus">+</span>
-          </button>
-          <a class="btn btn-sm btn-cyan sample-link" data-key="disaster" target="_blank" rel="noopener">
-            VIEW SAMPLE WEBSITE <span class="btn-arrow">↗</span>
-          </a>
+    <!-- 9. FAQ (Off-White #F2EEE6) -->
+    <section class="section tone-light" id="faq" data-tone="light">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index" data-scramble>05 / FAQ</p>
+          <h2 class="section-title"><span class="line-mask"><span class="line-inner" data-mask-heading>Common questions.</span></span></h2>
         </div>
-      </article>
 
-      <!-- 04 HEALTHCARE -->
-      <article class="ps-card reveal" id="ps-04" style="--acc:#C8FF26">
-        <div class="ps-head">
-          <span class="ps-num mono">04</span>
-          <span class="ps-tag mono">HEALTHCARE</span>
-        </div>
-        <h3 class="ps-title">AI-Powered Smart Healthcare &amp; Hospital Management</h3>
-        <p class="ps-quote mono">“Build an Intelligent Digital Command Center for Modern Healthcare”</p>
-        <p class="ps-short">An intelligent hospital command center that keeps beds,
-          staff, records and patients in perfect sync.</p>
-
-        <div class="ps-more" id="psMore04">
-          <div class="ps-more-inner">
-            <div class="ps-bg">
-              <h4>▸ Background</h4>
-              <p>Hospitals run on complex, high-stakes workflows — appointments, records,
-                beds, staff, pharmacy. Fragmented systems create queues, delays and
-                paperwork. An intelligent command center unifies these streams so care
-                teams can focus on patients instead of hunting for information.</p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqPanel1">
+              <span>Who is eligible to participate in NEXATHON 2026?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faqPanel1">
+              <div class="faq-panel-inner">
+                <p>Second Year and Third Year students across eligible programs can enter. Check with the Department of CSE (AI &amp; ML) if you need department-specific confirmation.</p>
+              </div>
             </div>
-            <div class="ps-challenge">
-              <h4>▸ Challenge</h4>
-              <p>Build a hospital and healthcare management platform that streamlines
-                scheduling, records and resource allocation. Add AI features such as
-                smart triage, dashboards or a patient assistant, and keep the UI clean,
-                accessible and responsive for every role in the hospital.</p>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqPanel2">
+              <span>Can I participate solo or with four members?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faqPanel2">
+              <div class="faq-panel-inner">
+                <p>No. Every team must have 2 to 3 members. Solo entries are not permitted.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqPanel3">
+              <span>Do we need a backend or database?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faqPanel3">
+              <div class="faq-panel-inner">
+                <p>A working frontend deployed to a live URL is mandatory. A backend or database is optional, and you may use HTML/CSS/JS, React, Next.js, Vue, or any other web stack.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqPanel4">
+              <span>Can we use a downloaded template or UI kit?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faqPanel4">
+              <div class="faq-panel-inner">
+                <p>No. Copied templates, direct UI cloning, and generic SaaS skins are strictly disallowed. Your layout and visual identity must be original.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqPanel5">
+              <span>How are teams judged?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faqPanel5">
+              <div class="faq-panel-inner">
+                <p>Scoring totals 100 marks across five criteria: UI/UX Design (25%), Functionality (25%), Deployment (20%), Code Quality (15%), and Presentation (15%).</p>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="ps-actions">
-          <button class="btn btn-sm btn-ghost ps-toggle" data-target="psMore04" aria-expanded="false">
-            EXPLORE PROBLEM <span class="plus">+</span>
-          </button>
-          <a class="btn btn-sm btn-acid sample-link" data-key="healthcare" target="_blank" rel="noopener">
-            VIEW SAMPLE WEBSITE <span class="btn-arrow">↗</span>
-          </a>
+    <!-- Submission Requirements (hidden until SHOW_SUBMISSION_SECTION is true in js/config.js) -->
+    <div class="submission-zone tone-light" id="submissionZone" aria-live="polite"></div>
+
+    <!-- 10. Register Closing Moment (Ink #14130F + Container-Scoped 3D Break-Apart) -->
+    <section class="section tone-dark register-section" id="register" data-tone="dark">
+      <div class="scene-stage" id="register3dStage" aria-hidden="true">
+        <canvas class="scene-canvas" id="register3dCanvas"></canvas>
+        <svg class="scene-fallback" id="register3dFallback" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Assembled geometric cube cluster">
+          <polygon points="110,20 185,62 110,104 35,62" fill="#F2EEE6" stroke="#14130F" stroke-width="2.5"/>
+          <polygon points="35,62 110,104 110,192 35,150" fill="#A9A398" stroke="#14130F" stroke-width="2.5"/>
+          <polygon points="185,62 110,104 110,192 185,150" fill="#F2EEE6" stroke="#14130F" stroke-width="2.5"/>
+          <polygon points="110,20 147,41 110,62 73,41" fill="#E8451E" stroke="#14130F" stroke-width="2"/>
+          <polygon points="148,83 185,62 185,106 148,127" fill="#E8451E" stroke="#14130F" stroke-width="2"/>
+          <polygon points="73,128 110,149 110,192 73,171" fill="#E8451E" stroke="#14130F" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="container register-content">
+        <div class="grid-12 register-band">
+          <div class="register-copy">
+            <p class="section-index" data-scramble>06 / Registration</p>
+            <h2 class="register-giant-title"><span class="line-mask"><span class="line-inner" data-mask-heading>Ready to build?</span></span></h2>
+            <p class="section-lede" data-body-fade>
+              Form your team of 2 to 3, pick one of the four problem statements, and register using the official event link.
+            </p>
+          </div>
+          <div class="register-action">
+            <button type="button" class="btn btn-primary btn-lg btn-magnetic" data-register data-cursor-cta="Register">Register Your Team</button>
+            <p class="register-status" id="registerStatus" aria-live="polite">
+              Registration link is managed via js/config.js.
+            </p>
+          </div>
         </div>
-      </article>
-    </div>
-  </div>
-</section>
-<!-- ██ WHAT YOU MUST BUILD ██████████████████████████████████████ -->
-<section class="section section-dark" id="build">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono sec-label-acid">[CMD_02] // WHAT YOU MUST BUILD</p>
-      <h2 class="sec-title">One app. Four core modules.</h2>
-      <p class="sec-lede">You must build a <strong>functional and deployed</strong> web
-        application — not a static mockup. Four core modules form the build
-        requirements of this event. Meaningful functionality always beats a pretty
-        screen with dead buttons.</p>
-    </div>
-
-    <div class="mod-grid" id="modGrid"><!-- modules rendered from config.js --></div>
-
-    <div class="mod-note reveal mono">
-      <span class="lbl">DEPLOYMENT NOTE</span>
-      ▸ Your application must be deployed and reachable through a live URL for judging.
-    </div>
-  </div>
-</section>
-
-<!-- ██ TECHNICAL REQUIREMENTS ██████████████████████████████████ -->
-<section class="section section-paper" id="tech">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono">[CMD_03] // TECHNICAL REQUIREMENTS</p>
-      <h2 class="sec-title">The rules of the build.</h2>
-      <p class="sec-lede">Keep it web-based, keep it live, keep it yours. These are the
-        non-negotiables every team must satisfy to be considered.</p>
-    </div>
-
-    <div class="tech-cols">
-      <div class="tech-list reveal">
-        <h3 class="mono">▸ REQUIREMENTS CHECKLIST</h3>
-        <ul class="req-list">
-          <li>Web-based application</li>
-          <li>Frontend is <strong>mandatory</strong></li>
-          <li>Backend / database is <strong>optional</strong></li>
-          <li>Deployed &amp; accessible through a <strong>live URL</strong></li>
-          <li>Responsive design — <strong>desktop</strong></li>
-          <li>Responsive design — <strong>mobile</strong></li>
-        </ul>
       </div>
+    </section>
+  </main>
 
-      <div class="tech-list reveal">
-        <h3 class="mono">▸ TECHNOLOGY STACK</h3>
-        <p class="tech-note">No restrictions — pick whatever suits your team.</p>
-        <ul class="stack-chips">
-          <li>HTML / CSS / JavaScript</li>
-          <li>React</li>
-          <li>Next.js</li>
-          <li>Vue</li>
-          <li>Any other suitable web technology</li>
-        </ul>
-      </div>
-    </div>
+  <!-- 11. Footer (Ink #14130F + Organizers, Leadership, Links, Cropped Event Name) -->
+  <footer class="footer tone-dark" id="footer" data-tone="dark">
+    <div class="container">
+      <div class="grid-12 footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">NEXATHON 2026</span>
+          <p class="mono muted">AI Web Development Challenge</p>
+          <p class="muted">SRM Madurai College for Engineering and Technology</p>
+        </div>
 
-    <div class="orig-banner reveal">
-      <p class="mono orig-stamp">UI / UX REQUIREMENT — NON-NEGOTIABLE</p>
-      <h3 class="orig-huge">UI MUST BE<br><span class="ou">ORIGINAL</span></h3>
-      <div class="warn mono">
-        <span class="warn-icon">⚠</span>
-        NO COPIED TEMPLATES. BUILD YOUR OWN VISUAL IDENTITY.
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ██ ORIGINAL UI. ORIGINAL IDEA. ██████████████████████████████ -->
-<section class="section section-pink" id="original">
-  <div class="wrap">
-    <div class="orig-ui-grid">
-      <div class="orig-ui-main reveal">
-        <p class="sec-label mono sec-label-paper">[CMD_04] // JUDGING WARNING</p>
-        <h2 class="sec-title sec-title-big">ORIGINAL UI.<br>ORIGINAL IDEA.</h2>
-        <p class="sec-lede">Your interface is your identity. Submissions built on copied
-          templates or cloned components will not stand a chance. The judges expect a
-          user interface that is unmistakably <strong>yours</strong>.</p>
-      </div>
-      <div class="orig-ui-rules reveal">
-        <p class="mono orig-ui-rule-hd">HIGH-PRIORITY RULES</p>
-        <ul class="rule-list mono">
-          <li>✕ No copied templates</li>
-          <li>✕ No direct UI cloning</li>
-          <li>✕ No generic SaaS skins</li>
-          <li>✓ Original layout</li>
-          <li>✓ Original visual identity</li>
-          <li>✓ Creative interactions</li>
-          <li>✓ User-friendly experience</li>
-        </ul>
-      </div>
-    </div>
-    <div class="orig-ui-banner mono reveal">CREATIVITY CANNOT BE COPIED. PERIOD.</div>
-  </div>
-</section>
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigate</h3>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#problems">Tracks</a></li>
+            <li><a href="#build">Core Modules</a></li>
+            <li><a href="#judging">Judging</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
 
-<!-- ██ JUDGING CRITERIA █████████████████████████████████████████ -->
-<section class="section section-paper" id="judging">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono">[CMD_05] // JUDGING CRITERIA</p>
-      <h2 class="sec-title">How you'll be scored.</h2>
-      <p class="sec-lede">100 marks in total — breakdown across five criteria. The
-        numbers below are the official weightage.</p>
-    </div>
+        <div class="footer-col-wide">
+          <h3 class="footer-heading">Organizers</h3>
+          <ul class="footer-links">
+            <li>Department of CSE (AI &amp; ML)</li>
+            <li>Innovation Club</li>
+            <li>AIML Innovation Club</li>
+            <li>Coordinator: Dr. S.J. Subhashini (HOD/CSE(AIML))</li>
+            <li>Convenor: Dr. S. Durairaj (Principal)</li>
+          </ul>
+        </div>
 
-    <div class="judg-grid reveal" id="judgGrid">
-      <div class="judg-card judg-total">
-        <p class="mono judg-label">TOTAL SCORE</p>
-        <p class="judg-num" data-count="100"><span>0</span>%</p>
-        <p class="mono judg-sub">ACROSS 5 CRITERIA</p>
-        <div class="judg-stack" aria-hidden="true">
-          <i style="--w:25%;--jcolor:#FF3D9A"></i>
-          <i style="--w:25%;--jcolor:#38E7FF"></i>
-          <i style="--w:20%;--jcolor:#C8FF26"></i>
-          <i style="--w:15%;--jcolor:#8C6CFF"></i>
-          <i style="--w:15%;--jcolor:#FFB01F"></i>
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-links" id="footerContact">
+            <li class="muted">Contact channels published by organizers.</li>
+          </ul>
         </div>
       </div>
 
-      <div class="judg-card">
-        <p class="mono judg-label">01 // UI/UX DESIGN</p>
-        <p class="judg-num" data-count="25"><span>0</span>%</p>
-        <div class="judg-bar"><i class="fill" data-fill="25" style="--jcolor:#FF3D9A"></i></div>
-        <p class="mono judg-sub">Design &amp; Creativity</p>
-      </div>
-
-      <div class="judg-card">
-        <p class="mono judg-label">02 // FUNCTIONALITY</p>
-        <p class="judg-num" data-count="25"><span>0</span>%</p>
-        <div class="judg-bar"><i class="fill" data-fill="25" style="--jcolor:#38E7FF"></i></div>
-        <p class="mono judg-sub">Features &amp; Working Demo</p>
-      </div>
-
-      <div class="judg-card">
-        <p class="mono judg-label">03 // DEPLOYMENT</p>
-        <p class="judg-num" data-count="20"><span>0</span>%</p>
-        <div class="judg-bar"><i class="fill" data-fill="20" style="--jcolor:#C8FF26"></i></div>
-        <p class="mono judg-sub">Live Access &amp; Stability</p>
-      </div>
-
-      <div class="judg-card">
-        <p class="mono judg-label">04 // CODE QUALITY</p>
-        <p class="judg-num" data-count="15"><span>0</span>%</p>
-        <div class="judg-bar"><i class="fill" data-fill="15" style="--jcolor:#8C6CFF"></i></div>
-        <p class="mono judg-sub">Structure &amp; Readability</p>
-      </div>
-
-      <div class="judg-card">
-        <p class="mono judg-label">05 // PRESENTATION</p>
-        <p class="judg-num" data-count="15"><span>0</span>%</p>
-        <div class="judg-bar"><i class="fill" data-fill="15" style="--jcolor:#FFB01F"></i></div>
-        <p class="mono judg-sub">Demo &amp; Walkthrough</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ██ BONUS POINTS ██████████████████████████████████████████████ -->
-<section class="section section-dark" id="bonus">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono sec-label-acid">[CMD_06] // BONUS POINTS</p>
-      <h2 class="sec-title">Go beyond the brief.</h2>
-      <p class="sec-lede">These features don't just add marks — they make your build
-        unforgettable. Earn extra credit by pushing past the minimum.</p>
-    </div>
-
-    <div class="bonus-grid" id="bonusGrid">
-      <div class="bonus-card reveal" style="--acc:#C8FF26">
-        <p class="bonus-tag mono">+BONUS</p>
-        <h3 class="bonus-title">AI INTEGRATION</h3>
-        <p class="bonus-desc">Ship real or mock AI features that feel alive: a chatbot,
-          content generator, threat analyzer or intelligent recommendations.</p>
-        <div class="bonus-chips mono">CHATBOT ✦ GENERATOR ✦ ANALYZER ✦ RECOMMENDER</div>
-      </div>
-
-      <div class="bonus-card reveal" style="--acc:#38E7FF">
-        <p class="bonus-tag mono">+BONUS</p>
-        <h3 class="bonus-title">ANIMATED / 3D UI</h3>
-        <p class="bonus-desc">Advanced animations and interactive visual elements —
-          3D touches where they genuinely elevate the experience without slowing it down.</p>
-        <div class="bonus-chips mono">MOTION ✦ 3D ✦ MICRO-INTERACTIONS</div>
-      </div>
-
-      <div class="bonus-card reveal" style="--acc:#FF3D9A">
-        <p class="bonus-tag mono">+BONUS</p>
-        <h3 class="bonus-title">UNIQUE VISUAL IDENTITY</h3>
-        <p class="bonus-desc">A dark cyber aesthetic with a distinctive look of its own.
-          Your site should be recognizable before anyone reads a single word.</p>
-        <div class="bonus-chips mono">DARK CYBER ✦ DISTINCTIVE ✦ MEMORABLE</div>
-      </div>
-
-      <div class="bonus-card reveal" style="--acc:#8C6CFF">
-        <p class="bonus-tag mono">+BONUS</p>
-        <h3 class="bonus-title">AUTHENTICATION</h3>
-        <p class="bonus-desc">Working login, signup and a real authentication flow —
-          users, sessions and protected views that actually function.</p>
-        <div class="bonus-chips mono">LOGIN ✦ SIGNUP ✦ SESSIONS ✦ PROTECTED ROUTES</div>
-      </div>
-
-      <div class="bonus-card reveal" style="--acc:#FFB01F">
-        <p class="bonus-tag mono">+BONUS</p>
-        <h3 class="bonus-title">CREATIVITY</h3>
-        <p class="bonus-desc">Invent your own useful features. If it improves usability
-          and adds real value, it deserves a place in your build.</p>
-        <div class="bonus-chips mono">INVENT ✦ IMPROVE ✦ ADD VALUE</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ██ ELIGIBILITY ██████████████████████████████████████████████ -->
-<section class="section section-paper" id="eligibility">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono">[CMD_07] // ELIGIBILITY</p>
-      <h2 class="sec-title">Who can compete.</h2>
-    </div>
-    <div class="elig-grid">
-      <div class="elig-card reveal">
-        <p class="elig-num mono">E-01</p>
-        <h3 class="elig-title">Second &amp; Third Year</h3>
-        <p class="elig-desc">Open to students of the <strong>Second Year</strong> and
-          <strong>Third Year</strong> across eligible programs.</p>
-      </div>
-      <div class="elig-card reveal">
-        <p class="elig-num mono">E-02</p>
-        <h3 class="elig-title">Teams of 2–3</h3>
-        <p class="elig-desc">Form a squad of <strong>2 to 3 members</strong>. Solo runs
-          are not allowed — build with your crew.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ██ EVENT INFORMATION ████████████████████████████████████████ -->
-<section class="section section-paper" id="event">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono">[CMD_08] // EVENT INFORMATION</p>
-      <h2 class="sec-title">Know the command.</h2>
-    </div>
-
-    <div class="event-grid">
-      <div class="event-card reveal">
-        <p class="mono event-lbl">EVENT</p>
-        <h3 class="event-title">NEXATHON 2026</h3>
-        <p class="event-desc">AI Web Development Challenge</p>
-      </div>
-
-      <div class="event-card reveal">
-        <p class="mono event-lbl">ORGANIZED BY</p>
-        <ul class="event-orgs">
-          <li>Department of CSE (AI &amp; ML)</li>
-          <li>Innovation Club</li>
-          <li>AIML Innovation Club</li>
-        </ul>
-      </div>
-
-      <div class="event-card reveal">
-        <p class="mono event-lbl">COLLEGE</p>
-        <h3 class="event-title">SRM Madurai College</h3>
-        <p class="event-desc">for Engineering and Technology</p>
-      </div>
-
-      <div class="event-card reveal">
-        <p class="mono event-lbl">TEAM SIZE</p>
-        <h3 class="event-title">2–3</h3>
-        <p class="event-desc">members per team</p>
-      </div>
-
-      <div class="event-card event-cardwide reveal">
-        <div class="event-person">
-          <p class="mono event-lbl">COORDINATOR</p>
-          <h3 class="event-title">Dr. S.J. Subhashini</h3>
-          <p class="event-desc">HOD/CSE(AIML)</p>
-        </div>
-        <div class="event-person">
-          <p class="mono event-lbl">CONVENOR</p>
-          <h3 class="event-title">Dr. S. Durairaj</h3>
-          <p class="event-desc">Principal</p>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> NEXATHON, SRM Madurai College for Engineering and Technology.</span>
+        <div class="footer-legal-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy Policy</a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ██ SUBMISSION REQUIREMENTS (hidden until config enables) ███ -->
-<div class="submission-zone" id="submissionZone"><!-- rendered from config.js --></div>
-</main>
-
-<!-- ██ FOOTER ███████████████████████████████████████████████████ -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <p class="footer-logo mono">✚ NEXATHON<span>26</span></p>
-        <p class="footer-mono mono">AI WEB DEVELOPMENT CHALLENGE</p>
-        <p class="footer-quote">“Don't just build a website.<br>Build a digital ecosystem.”</p>
-      </div>
-      <div class="footer-col">
-        <p class="mono footer-hd">SITE</p>
-        <ul class="footer-links">
-          <li><a href="#problems">Problem Statements</a></li>
-          <li><a href="#tech">Technical Requirements</a></li>
-          <li><a href="#judging">Judging Criteria</a></li>
-          <li><a href="#eligibility">Eligibility</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="mono footer-hd">ORGANIZED BY</p>
-        <ul class="footer-links">
-          <li>Dept. of CSE (AI &amp; ML)</li>
-          <li>Innovation Club</li>
-          <li>AIML Innovation Club</li>
-          <li>SRM Madurai College</li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="mono footer-hd">CHAIN</p>
-        <p class="footer-chain mono">BUILD ▸ INNOVATE ▸ DEPLOY ▸ COMPETE</p>
-        <p class="footer-note mono">Site content editable via <em>js/config.js</em> — organizers can update links, modules and submission requirements without redesigning the site.</p>
+      <div class="footer-giant-crop" aria-hidden="true">
+        <p class="footer-giant-word" id="footerGiantWord">NEXATHON<span>26</span></p>
       </div>
     </div>
-    <p class="footer-legal mono">© <span id="year">2026</span> NEXATHON — SRM Madurai College for Engineering and Technology. Original UI only.</p>
-  </div>
-</footer>
-
+  </footer>
 </body>
 </html>
